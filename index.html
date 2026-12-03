@@ -1165,10 +1165,10 @@ blockquote .source{margin-top:1.05cqw;font-weight:500}
       </article>
       <article class="tier-card t-mid">
         <span class="tier-badge">議題 2 · 形與義</span>
-        <h3>匯出的是「形」，「義」留在雙生裡</h3>
-        <p class="s9-problem">雙生裡的模型可分析（analytically visible）：知識圖譜身分、來源 lineage、狀態都可查；匯出成 glTF / USD 後<strong>只帶走幾何與零星 ID</strong>，義就掉了。</p>
-        <p class="s9-row"><b>標準現況</b><span>USD 只有語意標籤（UsdSemantics，OpenUSD 24.11 起），沒有知識圖譜身分與來源 lineage。</span></p>
-        <p class="s9-row next"><b>下一步</b><span>讓身分與來源隨匯出檔一起走。</span></p>
+        <h3>形可以交換，義沒有標準</h3>
+        <p class="s9-problem">模型單獨拿出去，沒有標準能帶著它的義（知識圖譜身分、來源 lineage、可分析狀態）；反過來，<strong>外部建置的模型也無法驗證</strong>能不能用在這個雙生。</p>
+        <p class="s9-row"><b>標準現況</b><span>USD 只有語意標籤（UsdSemantics，OpenUSD 24.11 起），沒有身分與來源 lineage。</span></p>
+        <p class="s9-row next"><b>下一步</b><span>訂出「義」的交換標準，外部模型進場時像 S1 來源預檢一樣可驗證。</span></p>
       </article>
       <article class="tier-card t-next">
         <span class="tier-badge">議題 3 · 決策</span>
@@ -1184,7 +1184,7 @@ blockquote .source{margin-top:1.05cqw;font-weight:500}
     </div>
   </div>
   <p class="evidence-source">《數位雙生七層模型》v1（2026-08-24）；謝謝各位教授，歡迎提問與指教。</p>
-  <template class="speaker-note">最後一張，我想誠實講還沒解的三件事；其實它們都是同一個問題：資料治理的通用性與持續性。上面這條是我們的製片流程：Scout 找資料、Producer 建圖譜、Surveyor 做地面真值、Scriptor 寫劇本、Director 烘焙自檢，最後由人驗收；日月潭是完整走過一遍的。第一件事是重現性：同一組 Pool 重建可以做到位元組一致，旗艦跑了 17 次以上都一致；但 agent 怎麼產生管線、怎麼建出 Pool 的過程，還不能逐步重播。劍南山我完全讓 agent 自己跑，產物可以重建，但只留下研究階段的紀錄，製片流程也只走了 Scout 跟 Producer。下一步是把 agent 每一步的決策也寫進 lineage。第二件事是形跟義：雙生裡的模型是可分析的，它的圖譜身分、來源、狀態都查得到；可是匯出成 glTF 或 USD 之後只剩幾何跟零星的 ID，義就掉了。現行的 USD 只有語意標籤，沒有圖譜身分跟來源 lineage，所以下一步是讓身分跟來源跟著匯出檔走。第三件事是決策：目前有效的決策，是 AI agent 跟人一起做出來的，來源核准、政策裁定、交付驗收都要人在；但這套協作還沒有標準化。舉個例子，日月潭的甲租乙還，要看哪些商家有、哪些沒有，這種行程規劃只有在雙生裡才做得到，Google Maps 做不到。下一步就回到主軸：把 agent 試算、人裁定的協作寫成標準協定，這是通用性；裁定跟依據寫進 lineage、可以交接，這是持續性。最後是我們的展望：可回溯的多重宇宙，真實是主幹，每次模擬都是分支。謝謝各位教授，歡迎提問與指教。</template>
+  <template class="speaker-note">最後一張，我想誠實講還沒解的三件事；其實它們都是同一個問題：資料治理的通用性與持續性。上面這條是我們的製片流程：Scout 找資料、Producer 建圖譜、Surveyor 做地面真值、Scriptor 寫劇本、Director 烘焙自檢，最後由人驗收；日月潭是完整走過一遍的。第一件事是重現性：同一組 Pool 重建可以做到位元組一致，旗艦跑了 17 次以上都一致；但 agent 怎麼產生管線、怎麼建出 Pool 的過程，還不能逐步重播。劍南山我完全讓 agent 自己跑，產物可以重建，但只留下研究階段的紀錄，製片流程也只走了 Scout 跟 Producer。下一步是把 agent 每一步的決策也寫進 lineage。第二件事是形跟義：形可以交換，義沒有標準。模型單獨拿出去，沒有一個標準能帶著它的圖譜身分、來源 lineage 跟可分析的狀態；反過來說，外部建置的模型，我們也無法驗證它能不能用在這個雙生。現行的 USD 只有語意標籤，沒有身分跟來源 lineage。所以下一步是訂出「義」的交換標準，讓外部模型進場時，像 S1 的來源預檢一樣可以驗證。第三件事是決策：目前有效的決策，是 AI agent 跟人一起做出來的，來源核准、政策裁定、交付驗收都要人在；但這套協作還沒有標準化。舉個例子，日月潭的甲租乙還，要看哪些商家有、哪些沒有，這種行程規劃只有在雙生裡才做得到，Google Maps 做不到。下一步就回到主軸：把 agent 試算、人裁定的協作寫成標準協定，這是通用性；裁定跟依據寫進 lineage、可以交接，這是持續性。最後是我們的展望：可回溯的多重宇宙，真實是主幹，每次模擬都是分支。謝謝各位教授，歡迎提問與指教。</template>
 </section>
 
 <nav class="chrome" aria-label="簡報控制">
