@@ -1118,52 +1118,70 @@ blockquote .source{margin-top:1.05cqw;font-weight:500}
 </section>
 
 <!-- Slide 9: VISUAL POSTER 5 — Validation Boundaries & Multiverse Closing (18:15–20:00) -->
-<section class="slide claim-page visual-slide light paper" data-time="18:15–20:00" aria-labelledby="s9" hidden>
+<section class="slide claim-page visual-slide light paper s9-issues" data-time="18:15–20:00" aria-labelledby="s9" hidden>
+  <style>
+  .s9-issues .poster-frame{justify-content:space-between;height:100%;gap:1cqw}
+  .s9-issues .s9-flow{display:flex;align-items:center;gap:.55cqw;flex-wrap:nowrap;background:#ffffff;border:1px solid #c6d4ca;border-radius:.42cqw;padding:.6cqw 1cqw}
+  .s9-issues .s9-flow-label{font-size:1.15cqw;font-weight:750;color:var(--accent);white-space:nowrap;margin-right:.35cqw}
+  .s9-issues .s9-step{font-size:1.2cqw;color:#3b5550;white-space:nowrap;line-height:1.3}
+  .s9-issues .s9-step b{color:#142c2a;font-weight:750;margin-right:.3cqw}
+  .s9-issues .s9-step.human{background:#f7e8d0;color:#8c5312;border-radius:.22cqw;padding:.12cqw .5cqw}
+  .s9-issues .s9-step.human b{color:#8c5312}
+  .s9-issues .s9-arrow{color:#477667;font-size:1.2cqw}
+  .s9-issues .tier3-grid{flex:1;min-height:0}
+  .s9-issues .tier-card{gap:.8cqw;padding:1.1cqw 1.25cqw}
+  .s9-issues .tier-card h3{font-size:1.5cqw;margin:0}
+  .s9-issues .s9-problem{font-size:1.42cqw;line-height:1.46;color:#3b5550}
+  .s9-issues .s9-row{display:grid;grid-template-columns:auto 1fr;gap:.6cqw;align-items:baseline;font-size:1.36cqw;line-height:1.46;color:#3b5550}
+  .s9-issues .s9-row>b{font-size:1.15cqw;font-weight:750;padding:.1cqw .45cqw;border-radius:.2cqw;white-space:nowrap;background:#e6ece6;color:#48635f}
+  .s9-issues .s9-row.next{margin-top:auto;border-top:1px dashed #c6d4ca;padding-top:.55cqw;color:#142c2a}
+  .s9-issues .s9-row.next>b{background:#dff3e8;color:#0d5946}
+  .s9-issues .multiverse-banner{padding:.85cqw 1.4cqw}
+  </style>
   <header class="head">
-    <p class="eyebrow">08｜驗證邊界與終點形態（白皮書 §六–§七）</p>
-    <h2 id="s9">驗收不必「信任畫面」，可以「驗證雜湊」——但現地效益仍須試辦校準</h2>
+    <p class="eyebrow">08｜未解議題與展望</p>
+    <h2 id="s9">產物可驗證，但還有三件事沒解</h2>
   </header>
-  <div class="poster-frame" style="justify-content:space-between;height:100%">
+  <div class="poster-frame">
+    <div class="s9-flow" aria-label="製片流程">
+      <span class="s9-flow-label">製片流程（日月潭完整走過）</span>
+      <span class="s9-step"><b>Scout</b>找資料</span><span class="s9-arrow">→</span>
+      <span class="s9-step"><b>Producer</b>建圖譜</span><span class="s9-arrow">→</span>
+      <span class="s9-step"><b>Surveyor</b>地面真值 S1–S7</span><span class="s9-arrow">→</span>
+      <span class="s9-step"><b>Scriptor</b>寫劇本</span><span class="s9-arrow">→</span>
+      <span class="s9-step"><b>Director</b>烘焙與自檢</span><span class="s9-arrow">→</span>
+      <span class="s9-step human"><b>人類</b>驗收</span>
+    </div>
     <div class="tier3-grid">
       <article class="tier-card">
-        <span class="tier-badge">TIER 1 · 已驗證</span>
-        <h3>建置重現性<br><small style="font-weight:500;color:#48635f">Build Reproducibility</small></h3>
-        <ul>
-          <li>兩場域獨立 A/B 建置<strong>位元組一致</strong>（旗艦 17+ 次迴歸一致）</li>
-          <li>S1–S7 manifest 封存＋<strong>4,483 pytest</strong> / 65 Playwright</li>
-          <li>導演政策改造走 <strong>SHA-256 lineage</strong>，可交接可回滾</li>
-          <li>Auditor 攔截 <code>on_vehicle</code> 假成功，確保無黑箱</li>
-        </ul>
+        <span class="tier-badge">議題 1 · 重現性</span>
+        <h3>建置可重現，過程還不可重現</h3>
+        <p class="s9-problem">同一組 Pool 重建可達<strong>位元組一致</strong>（旗艦 17+ 次一致），但 agent 產生管線與 Pool 的創作過程，還無法逐步重播。</p>
+        <p class="s9-row"><b>劍南山</b><span>完全交給 agent 跑：產物可重建，但只留下研究階段紀錄，製片流程只走了 Scout 與 Producer。</span></p>
+        <p class="s9-row next"><b>下一步</b><span>把 agent 每一步決策也寫進 lineage。</span></p>
       </article>
       <article class="tier-card t-mid">
-        <span class="tier-badge">TIER 2 · 進行中</span>
-        <h3>模型有效性<br><small style="font-weight:500;color:#48635f">Model Validity</small></h3>
-        <ul>
-          <li>不拿「程式重跑一致」冒充「預測一定準確」</li>
-          <li>須以<strong>現地獨立觀測</strong>（刷卡還車、候船/登船計數）校準 Pool B 行為假設</li>
-          <li>魚塭與物流須接真實感測歷史故障標記驗證預警</li>
-        </ul>
+        <span class="tier-badge">議題 2 · 形與義</span>
+        <h3>匯出的是「形」，「義」留在雙生裡</h3>
+        <p class="s9-problem">雙生裡的模型可分析（analytically visible）：知識圖譜身分、來源 lineage、狀態都可查；匯出成 glTF / USD 後<strong>只帶走幾何</strong>，義就掉了。</p>
+        <p class="s9-row"><b>標準現況</b><span>USD 只有語意標籤（UsdSemantics，OpenUSD 24.11 起），沒有知識圖譜身分與來源 lineage。</span></p>
+        <p class="s9-row next"><b>下一步</b><span>讓身分與來源隨匯出檔一起走。</span></p>
       </article>
       <article class="tier-card t-next">
-        <span class="tier-badge">TIER 3 · 試辦驗證</span>
-        <h3>決策效益<br><small style="font-weight:500;color:#48635f">Decision Utility</small></h3>
-        <ul>
-          <li>日月潭下一分支：比較「全時段」與「<strong>限時開放甲租乙還</strong>」</li>
-          <li>將試辦前後的回程、渡船與站點尖峰數據<strong>回寫 L6 主幹</strong></li>
-          <li>人類始終保留來源核准、政策裁定與交付驗收權</li>
-        </ul>
+        <span class="tier-badge">議題 3 · 決策</span>
+        <h3>決策有效，但靠人機協作，未標準化</h3>
+        <p class="s9-problem">決策目前靠 AI agent 與人一起做（來源核准、政策裁定、交付驗收）才有效，協作還沒有<strong>標準流程</strong>。</p>
+        <p class="s9-row"><b>劍南山</b><span>agent 自己跑時沒照製片流程，也沒有人類關卡紀錄。</span></p>
+        <p class="s9-row next"><b>下一步</b><span>把協作寫成標準流程，用日月潭「限時開放甲租乙還」試辦驗證。</span></p>
       </article>
     </div>
     <div class="multiverse-banner">
-      <div>
-        <b>終點形態：可回溯的多重宇宙（Multiverse）</b>
-        <p>當每個改變都可逆、每個時刻都可凍結並分岔，代理在多重宇宙裡安全試錯，每一個分支都能沿著 lineage 追回它出生的那一筆來源。</p>
-      </div>
-      <div class="quote-en" style="font-family:inherit;font-size:1.38cqw">真實是主幹，<br>每次模擬都是分支。</div>
+      <b>展望：可回溯的多重宇宙（Multiverse）</b>
+      <div class="quote-en" style="font-family:inherit;font-size:1.38cqw">真實是主幹，每次模擬都是分支。</div>
     </div>
   </div>
-  <p class="evidence-source">《數位雙生七層模型》v1（2026-08-24）§六–§七；謝謝各位教授，歡迎提問與指教。</p>
-  <template class="speaker-note">最後這張把我們對學界的誠實界線攤開：Tier 1 建置重現性已經用 17 次位元組一致跟 4,483 個測試證明完畢；Tier 2 模型有效性跟 Tier 3 決策效益，要靠現場試辦數據回寫 L6 主幹來校準。讓代理在可回溯的多重宇宙裡快速試錯，把最後的決策權留給人。謝謝各位教授，歡迎提問。</template>
+  <p class="evidence-source">《數位雙生七層模型》v1（2026-08-24）；謝謝各位教授，歡迎提問與指教。</p>
+  <template class="speaker-note">最後一張，我想誠實講還沒解的三件事。上面這條是我們的製片流程：Scout 找資料、Producer 建圖譜、Surveyor 做地面真值、Scriptor 寫劇本、Director 烘焙自檢，最後由人驗收；日月潭是完整走過一遍的。第一件事是重現性：同一組 Pool 重建可以做到位元組一致，旗艦跑了 17 次以上都一致；但 agent 怎麼產生管線、怎麼建出 Pool 的過程，還不能逐步重播。劍南山我完全讓 agent 自己跑，產物可以重建，但只留下研究階段的紀錄，製片流程也只走了 Scout 跟 Producer。下一步是把 agent 每一步的決策也寫進 lineage。第二件事是形跟義：雙生裡的模型是可分析的，它的圖譜身分、來源、狀態都查得到；可是匯出成 glTF 或 USD 之後只剩幾何，義就掉了。現行的 USD 只有語意標籤，沒有圖譜身分跟來源 lineage，所以下一步是讓身分跟來源跟著匯出檔走。第三件事是決策：目前有效的決策，是 AI agent 跟人一起做出來的，來源核准、政策裁定、交付驗收都要人在；但這套協作還沒有標準化。劍南山 agent 自己跑的時候，就沒照製片流程，也沒有人類關卡的紀錄。下一步是把協作寫成標準流程，用日月潭「限時開放甲租乙還」來試辦驗證。最後是我們的展望：可回溯的多重宇宙，真實是主幹，每次模擬都是分支。謝謝各位教授，歡迎提問與指教。</template>
 </section>
 
 <nav class="chrome" aria-label="簡報控制">
